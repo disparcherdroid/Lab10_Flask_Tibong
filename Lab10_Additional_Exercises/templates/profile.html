@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Profile Dashboard</h2>
+<img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" width="120" alt="Profile Picture">
+<p><strong>Name:</strong> {{ user.display_name }}</p>
+<p><strong>Email:</strong> {{ user.email }}</p>
+<form method="POST" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div>{{ form.display_name.label }} {{ form.display_name() }}</div>
+  <div>{{ form.profile_pic.label }} {{ form.profile_pic() }}</div>
+  <div>{{ form.submit() }}</div>
+  {% for errors in form.errors.values() %}<p style="color: red;">{{ errors[0] }}</p>{% endfor %}
+</form>
+{% endblock %}
